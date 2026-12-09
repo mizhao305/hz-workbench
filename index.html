@@ -1315,7 +1315,7 @@ body::before{background:radial-gradient(44% 42% at 20% 26%,rgba(15,118,110,.14),
 
     <main class="main">
       <div class="topbar">
-        <div><h1 id="ptitle">销售总数据 <span class="sub" id="psub">2026年 1-11月</span></h1></div>
+        <div><h1 id="ptitle">销售总数据 <span class="sub" id="psub">2026年 1-12月</span></h1></div>
         <div class="right">
           <button class="btn" onclick="location.reload(true)" title="强制重新拉取最新数据" style="padding:6px 12px;font-size:13px;margin-right:6px">🔄 刷新最新</button>
           <span class="badge-date" style="border-color:rgba(236,72,153,.45);background:linear-gradient(120deg,rgba(236,72,153,.16),rgba(52,211,153,.12))" title="当前线上版本">v5.0 · 2026-11-25</span>
@@ -1350,7 +1350,7 @@ body::before{background:radial-gradient(44% 42% at 20% 26%,rgba(15,118,110,.14),
           </div>
 
           <div class="card" style="margin-bottom:16px">
-            <div class="chead"><div><div class="ch-t"><span class="dot"></span>每月业绩与收款</div><div class="ch-s" style="margin-top:3px"><span id="monthSub">2026年1-8月</span> · 柱=盒数 · 线=金额</div></div>
+            <div class="chead"><div><div class="ch-t"><span class="dot"></span>每月业绩与收款</div><div class="ch-s" style="margin-top:3px"><span id="monthSub">2026年1-12月</span> · 柱=盒数 · 线=金额</div></div>
             <div style="display:flex;gap:8px">
               <div class="seg" id="monthModeToggle">
                 <button class="on" data-m="qty" onclick="setMonthMode('qty',this)">盒数</button>
@@ -1363,7 +1363,7 @@ body::before{background:radial-gradient(44% 42% at 20% 26%,rgba(15,118,110,.14),
 
           <div class="grid r32" style="grid-template-columns:2fr 1.1fr;margin-bottom:16px">
             <div class="card">
-              <div class="chead"><div><div class="ch-t"><span class="dot"></span>区域净进货对比</div><div class="ch-s" style="margin-top:3px"><span id="zoneSub">2026年1-8月</span> · 点击柱条进区域</div></div></div>
+              <div class="chead"><div><div class="ch-t"><span class="dot"></span>区域净进货对比</div><div class="ch-s" style="margin-top:3px"><span id="zoneSub">2026年1-12月</span> · 点击柱条进区域</div></div></div>
               <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><div class="bchart" id="zoneBrand"></div></div>
               <div class="legend" id="zoneLegend" style="margin-top:12px"></div>
             </div>
@@ -1390,7 +1390,7 @@ body::before{background:radial-gradient(44% 42% at 20% 26%,rgba(15,118,110,.14),
         <!-- ═══════════ 区域作战 ZONE ═══════════ -->
         <div class="page" id="page-zone">
           <div class="zone-shell">
-            <div class="chead" style="margin-bottom:14px"><div><div class="ch-t"><span class="dot"></span>区域作战地图</div><div class="ch-s" style="margin-top:3px">门店数=在册单体药店 · 业绩=2026年1-11月 · 点击横条看门店明细</div></div>
+            <div class="chead" style="margin-bottom:14px"><div><div class="ch-t"><span class="dot"></span>区域作战地图</div><div class="ch-s" style="margin-top:3px">门店数=在册单体药店 · 业绩=2026年1-12月 · 点击横条看门店明细</div></div>
             <span class="badge-date">📈 点击横条进入区域门店明细</span></div>
             <div class="zone-bars" id="zoneGrid"></div>
           </div>
@@ -1412,7 +1412,7 @@ body::before{background:radial-gradient(44% 42% at 20% 26%,rgba(15,118,110,.14),
             <div class="chead">
               <div><div class="ch-t"><span class="dot"></span>🏅 门店分级看板（2026年至今）</div>
               <div class="ch-s" style="margin-top:3px">按2026年净进货盒数分档 · 含退货净量 · 点击档位查看门店明细</div></div>
-              <span class="badge-date">数据口径=2026年1月-9月</span>
+              <span class="badge-date">数据口径=2026年1月-12月</span>
             </div>
             <div class="tier-grid" id="storeTier"></div>
           </div>
@@ -1510,9 +1510,9 @@ body::before{background:radial-gradient(44% 42% at 20% 26%,rgba(15,118,110,.14),
 
         <!-- ═══════════ 当月销售 CUR ═══════════ -->
         <div class="page" id="page-cur">
-          <div class="mask-tip">📋 当月销售：2026年1月-11月 逐月可回看 · 含退货净量 · 环比/同比实时对比</div>
+          <div class="mask-tip">📋 当月销售：2026年1月-12月 逐月可回看 · 含退货净量 · 环比/同比实时对比</div>
           <div class="card" id="curYearCard" style="margin-bottom:16px;border:2px solid rgba(14,116,144,.5);box-shadow:0 0 0 4px rgba(34,211,238,.10),0 10px 24px rgba(14,116,144,.10)">
-            <div class="chead"><div><div class="ch-t" style="font-size:15.5px"><span class="dot"></span>📊 2026年 1–11月 月度净进货走势</div><div class="ch-s" style="margin-top:4px">条长=当月净进货盒数 · <b style="color:#0e7490">橙色高亮=当前查看月份</b> · 点月份行切换到该月</div></div><div style="text-align:right"><div id="curYearTotal" style="font-size:12.5px;color:var(--tx2)">-</div></div></div>
+            <div class="chead"><div><div class="ch-t" style="font-size:15.5px"><span class="dot"></span>📊 2026年 1–12月 月度净进货走势</div><div class="ch-s" style="margin-top:4px">条长=当月净进货盒数 · <b style="color:#0e7490">橙色高亮=当前查看月份</b> · 点月份行切换到该月</div></div><div style="text-align:right"><div id="curYearTotal" style="font-size:12.5px;color:var(--tx2)">-</div></div></div>
             <div class="mrow-list" id="curYearBar" style="margin-top:8px"></div>
           </div>
           <div class="card" id="cur2025Card" style="margin-bottom:16px;border:1px solid rgba(148,163,184,.45)">
@@ -2043,7 +2043,7 @@ function go(page){
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===NAVOF(page)));
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
   $('#page-'+page).classList.add('show');
-  const TITLES={dash:['销售总数据','2026年 1-11月'],zone:['区域作战地图','点击横条进入区域门店明细'],crm:['客户管理 CRM',''+DATA.meta.totalStores+' 家单体药店 · 搜索定位'],board:['日周看板','今日/本周 双视角 · 净进货 · 金额 · 动销 · 活跃'],product:['产品中心','10款独家/专利品种 · 覆盖率'],cur:['当月销售','2026逐月回看 + 2025全年存档'],promoteam:['促销管理','选门店 · 记驻店 · 自动抓 4 天进货'],roundact:['圆桌会议','选客户 · 请客 · 填购进']};
+  const TITLES={dash:['销售总数据','2026年 1-12月'],zone:['区域作战地图','点击横条进入区域门店明细'],crm:['客户管理 CRM',''+DATA.meta.totalStores+' 家单体药店 · 搜索定位'],board:['日周看板','今日/本周 双视角 · 净进货 · 金额 · 动销 · 活跃'],product:['产品中心','10款独家/专利品种 · 覆盖率'],cur:['当月销售','2026逐月回看 + 2025全年存档'],promoteam:['促销管理','选门店 · 记驻店 · 自动抓 4 天进货'],roundact:['圆桌会议','选客户 · 请客 · 填购进']};
   $('#ptitle').innerHTML='<span>'+TITLES[page][0]+'</span><span class="sub" id="psub">'+TITLES[page][1]+'</span>';
   if(page==='dash') renderDash();
   if(page==='zone') renderZone();
@@ -2071,7 +2071,7 @@ function renderDash(){
   const M=DATA.meta;
   $('#monthSub').textContent=yearPeriod(YEAR);
   $('#zoneSub').textContent=yearPeriod(YEAR);
-  $('#psub').textContent='2026年 1-11月';
+  $('#psub').textContent='2026年 1-12月';
   const compareEl=$('#yearCompare');
   if(YEAR==='compare'){
     compareEl.style.display='block';
@@ -2161,9 +2161,9 @@ function renderYearMonthChart(){
   const fmtB=m=>qtyMode?fmtC(m.qty):'¥'+fmtC(m.amt);
   const barCol=(m,y,fg,bg)=>`<div class="bar-col" style="position:relative;min-width:38px" title="${m.lbl} ${qtyMode?(fmtN(m.qty)+'盒'):('¥'+fmtN(m.amt))}"><span class="bt">${m.lbl} ${qtyMode?(fmtN(m.qty)+'盒'):('¥'+fmtN(m.amt))}</span><div class="bval" style="color:${fg||'var(--tx)'}">${fmtB(m)}</div><div class="bar" style="height:${Math.max(3,(qtyMode?m.qty:m.amt)/maxK*74)}%;background:${bg}"></div><div class="bl">${m.lbl}</div></div>`;
   $('#monthChart').innerHTML=`<div class="bchart" style="height:170px;gap:3px">${data25.map(m=>barCol(m,'2025','#86efac','linear-gradient(180deg,#86efac,rgba(134,239,172,.2))')).join('')}<div class="bar-col" style="pointer-events:none;min-width:8px;flex:0 0 8px"></div>${data26.map(m=>barCol(m,'2026','#0e7490','linear-gradient(180deg,#0e7490,rgba(34,211,238,.2))')).join('')}</div>
-    <div class="legend" style="margin-top:8px;justify-content:center"><span><i style="background:#0e7490"></i>2026年1-11月 ${qtyMode?'盒数':'金额'}</span></div>
+    <div class="legend" style="margin-top:8px;justify-content:center"><span><i style="background:#0e7490"></i>2026年1-12月 ${qtyMode?'盒数':'金额'}</span></div>
     <div style="margin-top:8px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap;font-size:11.5px;color:var(--tx2)">
-      <span>2026年1-11月：<b style="color:#0e7490">${fmtN((DATA.meta.totalY['2026']||{}).qty||0)}盒</b> · ${fmtM((DATA.meta.totalY['2026']||{}).amount||0)} · ${(DATA.meta.totalY['2026']||{}).stores||0}家</span>
+      <span>2026年1-12月：<b style="color:#0e7490">${fmtN((DATA.meta.totalY['2026']||{}).qty||0)}盒</b> · ${fmtM((DATA.meta.totalY['2026']||{}).amount||0)} · ${(DATA.meta.totalY['2026']||{}).stores||0}家</span>
     </div>`;
 }
 
@@ -3602,7 +3602,7 @@ function toast(msg){
   $('#updateDate').textContent='数据截止：'+lastDataDate()+' · 每日更新';
   const fd=document.getElementById('footDate'); if(fd) fd.textContent='数据截止 '+lastDataDate();
   const yb=document.querySelector('[data-y="2026"]'); if(yb) yb.textContent=yearLabel('2026');
-  const ps=document.getElementById('psub'); if(ps) ps.textContent='2026年 1-11月';
+  const ps=document.getElementById('psub'); if(ps) ps.textContent='2026年 1-12月';
   document.querySelector('[data-page="hub"]').classList.add('active');
   ensureHubTabs('dash');
   renderDash();
