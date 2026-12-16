@@ -51,15 +51,15 @@
     <div class="kicker">Hangzhou Mono-channel Pharmacy · Visual Edition</div>
     <h1>杭州办 · 2026 年度数据图表</h1>
     <p>四张图各承担一个结论：月度走势、区域分布、客户分层、产品今昔。一档 / 一根 tick / 一个点都对应真实单位，可数、可核。
-       口径为珍诚开单（发货），不等于终端纯销；数据截至 2026-12-11。</p>
+       口径为珍诚开单（发货），不等于终端纯销；数据截至 2026-12-16。</p>
   </div>
 
   <div class="kpis">
-    <div class="kpi"><div class="v">915<span class="u">家</span></div><div class="l">在册单体门店</div></div>
-    <div class="kpi"><div class="v">745<span class="u">家</span></div><div class="l">今年有进货</div></div>
-    <div class="kpi"><div class="v">65,467<span class="u">盒</span></div><div class="l">净进货总量</div></div>
-    <div class="kpi"><div class="v">1,651,871<span class="u">元</span></div><div class="l">开单金额</div></div>
-    <div class="kpi"><div class="v">59.9<span class="u">%</span></div><div class="l">95 家稳定店贡献</div></div>
+    <div class="kpi"><div class="v">917<span class="u">家</span></div><div class="l">在册单体门店</div></div>
+    <div class="kpi"><div class="v">748<span class="u">家</span></div><div class="l">今年有进货</div></div>
+    <div class="kpi"><div class="v">66,117<span class="u">盒</span></div><div class="l">净进货总量</div></div>
+    <div class="kpi"><div class="v">1,668,192<span class="u">元</span></div><div class="l">开单金额</div></div>
+    <div class="kpi"><div class="v">59.8<span class="u">%</span></div><div class="l">96 家稳定店贡献</div></div>
   </div>
 
   <div class="grid2">
@@ -67,7 +67,7 @@
       <h2>下半年单月重回 7,000 盒，11 月创年内新高</h2>
       <div class="sub">2026 年 1–11 月 · 单月净进货盒数（已冲减退货）· 点 = 一个月，可数</div>
       <svg id="monthline" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet"></svg>
-      <div class="src">Source: 珍诚开单明细 · 2026-01-01 → 2026-12-11 · Net of returns</div>
+      <div class="src">Source: 珍诚开单明细 · 2026-01-01 → 2026-12-16 · Net of returns</div>
     </div>
 
     <div class="card">
@@ -96,7 +96,7 @@
 </div>
 
 <script>
-const DATA = {"month": [[1, 5615], [2, 2765], [3, 4926], [4, 4825], [5, 3733], [6, 3821], [7, 7021], [8, 5196], [9, 6080], [10, 7564], [11, 10441], [12, 3480]], "zone": [["萧山区", 30480], ["临平区", 7645], ["上城区", 5131], ["滨江区", 4592], ["余杭区", 4472], ["临安区", 3711], ["钱塘区", 3263], ["淳安县", 2486], ["西湖区", 967], ["拱墅区", 961], ["富阳区", 812], ["建德市", 585], ["桐庐县", 362]], "grade": [["A+", 10, 1.1], ["A", 43, 4.7], ["B", 72, 7.9], ["C", 208, 22.7], ["D", 582, 63.6]], "prod": [["感冒滴丸", 2323, 2788], ["肺力咳合剂", 1168, 2740], ["醒脾胶囊", 1039, 1235], ["肺力咳胶囊", 1414, 1194], ["功劳去火胶囊", 410, 733], ["醒脾养儿颗粒", 465, 620]], "kpi": {"reg": 915, "act": 745, "qty": 65467, "amt": 1651871, "core_n": 95, "core_pct": 59.9}};
+const DATA = {"month": [[1, 5615], [2, 2765], [3, 4926], [4, 4825], [5, 3733], [6, 3821], [7, 7021], [8, 5196], [9, 6080], [10, 7564], [11, 10441], [12, 4130]], "zone": [["萧山区", 30997], ["临平区", 7665], ["上城区", 5131], ["滨江区", 4605], ["余杭区", 4538], ["临安区", 3711], ["钱塘区", 3278], ["淳安县", 2496], ["西湖区", 967], ["拱墅区", 961], ["富阳区", 821], ["建德市", 585], ["桐庐县", 362]], "grade": [["A+", 10, 1.1], ["A", 43, 4.7], ["B", 74, 8.1], ["C", 206, 22.5], ["D", 584, 63.7]], "prod": [["感冒滴丸", 2323, 2788], ["肺力咳合剂", 1168, 2740], ["醒脾胶囊", 1039, 1235], ["肺力咳胶囊", 1414, 1194], ["功劳去火胶囊", 410, 733], ["醒脾养儿颗粒", 465, 620]], "kpi": {"reg": 917, "act": 748, "qty": 66117, "amt": 1668192, "core_n": 96, "core_pct": 59.8}};
 const INK='#1C1C1A',PAPER='#F0EFEB',MUTED='#8F8E88',GRID='#DEDDD6';
 const NS='http://www.w3.org/2000/svg';
 const el=(p,t,a)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);p.appendChild(n);return n};
