@@ -1038,9 +1038,10 @@
 .act-ph .ph-del{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:6px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none}
 .act-ph-add{width:112px;height:84px;border:1.5px dashed rgba(22,163,74,.4);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#15803d;font-size:11px;cursor:pointer;background:rgba(255,255,255,.5)}
 .act-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0}
-.act-focus{display:flex;flex-direction:column;gap:2px}
-.act-focus .fc{display:inline-flex;flex-wrap:wrap;gap:4px}
-.act-focus .fc i{font-style:normal;font-size:11px;background:rgba(14,116,144,.1);color:#0e7490;border-radius:6px;padding:1px 7px}
+.act-focus{display:block}
+.act-focus .fc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.act-focus .fc i{font-style:normal;font-size:11px;flex:1 1 30%;min-width:0;display:inline-flex;align-items:center;gap:4px;background:rgba(14,116,144,.1);color:#0e7490;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.act-focus .fc i .fn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .act-note{font-size:11px;color:#94a3b8;margin-top:8px}
 .act-form{border:1px dashed rgba(22,163,74,.4);border-radius:14px;padding:13px 14px;margin-bottom:14px;background:rgba(255,255,255,.85);display:none}
 .act-form.show{display:block}
@@ -1053,7 +1054,7 @@
 .act-detail{border-top:1px dashed rgba(22,163,74,.18);margin-top:4px}
 .pm-tbl td.act-focus{vertical-align:middle}
 .act-focus .fc{line-height:1.5}
-.act-focus .fc i b{font-weight:700;margin-left:3px}
+.act-focus .fc i b{font-weight:700;margin-left:auto;color:#0f2d3a}
 .act-sec{margin:12px 0 4px}
 .act-sec-t{font-size:13px;font-weight:700;color:#0f766e;margin:6px 0 8px;display:flex;align-items:center;gap:6px}
 .pm-rank{min-width:46px}
@@ -3338,7 +3339,7 @@ function rtActRender(){
     var pq=0,pa=0,okCnt=0;
     var rows=enriched.map(function(r,i){
       pq+=r.p.q; pa+=r.p.a; if(r.reward==='达成') okCnt++;
-      var foc=r.focus.length?'<span class="fc">'+r.focus.map(function(f){return '<i>'+esc(f.n)+' <b>'+Math.round(f.q)+'</b></i>';}).join('')+'</span>':'<span class="pm-wait">—</span>';
+      var foc=r.focus.length?'<span class="fc">'+r.focus.map(function(f){return '<i><span class="fn">'+esc(f.n)+'</span> <b>'+Math.round(f.q)+'</b></i>';}).join('')+'</span>':'<span class="pm-wait">—</span>';
       var reward=r.reward?'<span class="tag-ok">'+esc(r.reward)+'</span>':'';
       return '<tr>'+
         '<td class="pm-rank"><span class="rank-badge">'+(i+1)+'</span></td>'+
