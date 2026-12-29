@@ -5,25 +5,113 @@
     "zone": "上城区",
     "title": "11月25日上城区圆桌会议",
     "content": "各位家人，首先非常感谢大家的支持和信任，记住我们的约定，双向奔赴，才是未来。今天我的承诺如下：\n一、本月之内所有人进购我们公司任意产品，实行 1 盒送 1 盒政策；\n二、从 12 月 1 日到 12 月 31 日止，单一门店销售我们公司所有产品总盒数达到 100 盒以上，前 10 名每家门店奖励感冒滴丸 50 盒。\n诸君携手共进，共创辉煌未来，谢谢！",
-    "period": { "start": "2026-11-25", "end": "" },
-    "photos": ["assets/act_20261125_1.jpg", "assets/act_20261125_2.jpg"],
+    "period": {
+      "start": "2026-11-25",
+      "end": ""
+    },
+    "photos": [
+      "assets/act_20261125_1.jpg",
+      "assets/act_20261125_2.jpg"
+    ],
     "customers": [
-      { "store": "杭州颐寿堂药店有限公司", "zone": "上城区", "visit": "", "reward": "", "note": "现场简称颐寿堂，匹配上城总店；普格路/天城路/下沙一分店另计" },
-      { "store": "佰宜乐健康药房（杭州）有限公司", "zone": "上城区", "visit": "", "reward": "", "note": "" },
-      { "store": "杭州逸星大药房有限公司", "zone": "拱墅区", "visit": "", "reward": "", "note": "" },
-      { "store": "杭州镒康大药房有限公司", "zone": "上城区", "visit": "", "reward": "", "note": "" },
-      { "store": "杭州任康大药房有限公司", "zone": "上城区", "visit": "", "reward": "", "note": "" },
-      { "store": "杭州盛平大药房有限公司", "zone": "上城区", "visit": "", "reward": "", "note": "" },
-      { "store": "杭州有嗒大药房有限公司", "zone": "上城区", "visit": "", "reward": "", "note": "" },
-      { "store": "杭州九州通便民药店", "zone": "上城区", "visit": "", "reward": "", "note": "" },
-      { "store": "杭州御道药房", "zone": "上城区", "visit": "", "reward": "", "note": "" },
-      { "store": "杭州钱府药房", "zone": "上城区", "visit": "", "reward": "", "note": "" },
-      { "store": "杭州祥兴大药房有限责任公司", "zone": "上城区", "visit": "", "reward": "", "note": "" },
-      { "store": "杭州百芝康大药房有限公司", "zone": "上城区", "visit": "", "reward": "", "note": "名单写“百之康”，系统匹配为百芝康" },
-      { "store": "杭州清江大药房有限公司", "zone": "上城区", "visit": "", "reward": "", "note": "" },
-      { "store": "杭州康临大药房有限公司", "zone": "上城区", "visit": "", "reward": "", "note": "算关店，11月已经补过货" },
-      { "store": "杭州金龙堂大药房五星村店", "zone": "临平区", "visit": "", "reward": "", "note": "" },
-      { "store": "杭州白玉兰大药房", "zone": "钱塘区", "visit": "", "reward": "", "note": "" }
-    ]
+      {
+        "store": "杭州颐寿堂药店有限公司",
+        "zone": "上城区",
+        "visit": "",
+        "reward": ""
+      },
+      {
+        "store": "佰宜乐健康药房（杭州）有限公司",
+        "zone": "上城区",
+        "visit": "",
+        "reward": ""
+      },
+      {
+        "store": "杭州逸星大药房有限公司",
+        "zone": "拱墅区",
+        "visit": "",
+        "reward": ""
+      },
+      {
+        "store": "杭州镒康大药房有限公司",
+        "zone": "上城区",
+        "visit": "",
+        "reward": ""
+      },
+      {
+        "store": "杭州任康大药房有限公司",
+        "zone": "上城区",
+        "visit": "",
+        "reward": ""
+      },
+      {
+        "store": "杭州盛平大药房有限公司",
+        "zone": "上城区",
+        "visit": "",
+        "reward": ""
+      },
+      {
+        "store": "杭州有嗒大药房有限公司",
+        "zone": "上城区",
+        "visit": "",
+        "reward": ""
+      },
+      {
+        "store": "杭州九州通便民药店",
+        "zone": "上城区",
+        "visit": "",
+        "reward": ""
+      },
+      {
+        "store": "杭州御道药房",
+        "zone": "上城区",
+        "visit": "",
+        "reward": ""
+      },
+      {
+        "store": "杭州钱府药房",
+        "zone": "上城区",
+        "visit": "",
+        "reward": ""
+      },
+      {
+        "store": "杭州祥兴大药房有限责任公司",
+        "zone": "上城区",
+        "visit": "",
+        "reward": ""
+      },
+      {
+        "store": "杭州百芝康大药房有限公司",
+        "zone": "上城区",
+        "visit": "",
+        "reward": ""
+      },
+      {
+        "store": "杭州清江大药房有限公司",
+        "zone": "上城区",
+        "visit": "",
+        "reward": ""
+      },
+      {
+        "store": "杭州康临大药房有限公司",
+        "zone": "上城区",
+        "visit": "",
+        "reward": ""
+      },
+      {
+        "store": "杭州金龙堂大药房五星村店",
+        "zone": "临平区",
+        "visit": "",
+        "reward": ""
+      },
+      {
+        "store": "杭州白玉兰大药房",
+        "zone": "钱塘区",
+        "visit": "",
+        "reward": ""
+      }
+    ],
+    "videos": [],
+    "summary": ""
   }
 ]
