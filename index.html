@@ -1107,20 +1107,20 @@
 
 }
 
-/* 月度走势：横向条形行 */
-#curYearBar,#cur2025Bar{display:block !important;height:auto !important}
-.mrow-list{display:flex;flex-direction:column;gap:5px;margin-top:8px}
-.mrow{display:grid;grid-template-columns:34px 1fr 70px;gap:9px;align-items:center;padding:4px 6px;border-radius:8px;cursor:pointer;transition:.15s}
-.mrow:hover{background:rgba(14,116,144,.07)}
-.mrow .mname{font-size:11.5px;font-weight:700;color:#334155;white-space:nowrap}
-.mrow .mtrack{height:9px;border-radius:99px;background:rgba(15,23,42,.07);overflow:hidden}
-.mrow .mfill{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0891b2,#22d3ee);transition:.25s}
-.mrow .mval{font-size:12px;font-weight:800;color:#0f2d3a;text-align:right;font-variant-numeric:tabular-nums}
-.mrow.on{background:rgba(251,191,36,.16)}
-.mrow.on .mname,.mrow.on .mval{color:#b45309}
-.mrow.on .mfill{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
-.mrow.gray .mfill{background:linear-gradient(90deg,#a8b3c4,#cbd5e1)}
-.mrow.gray .mval{color:#475569}
+/* 月度走势：竖向柱状图 */
+#curYearBar,#cur2025Bar{display:flex !important}
+.vchart{display:flex;align-items:flex-end;gap:10px;height:180px;overflow-x:auto;padding:2px 2px 0;scrollbar-width:thin}
+.vcol{flex:1;min-width:34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;cursor:pointer}
+.vcol .vval{font-size:10.5px;font-weight:800;color:#0f2d3a;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vbar-wrap{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;min-height:0}
+.vbar{width:24px;max-width:70%;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#0891b2,#22d3ee);transition:height .25s}
+.vcol .vname{font-size:10.5px;font-weight:700;color:#334155;white-space:nowrap}
+.vcol.on .vbar{background:linear-gradient(180deg,#f59e0b,#fbbf24)}
+.vcol.on .vname,.vcol.on .vval{color:#b45309}
+.vcol.gray .vbar{background:linear-gradient(180deg,#a8b3c4,#cbd5e1)}
+.vcol.gray .vval,.vcol.gray .vname{color:#475569}
+.vcol:hover .vbar{filter:brightness(1.1)}
+@media(max-width:768px){.vchart{gap:7px;height:150px}.vbar{width:18px}.vcol{min-width:28px}}
 
 /* ===== V5.1 胶囊标签 / 紧凑区域条 / 图表标签规范 ===== */
 .hub-tabs{display:flex;gap:7px;flex-wrap:nowrap;overflow-x:auto;margin-bottom:14px;padding:0;background:none;border:0;box-shadow:none;-webkit-overflow-scrolling:touch;scrollbar-width:none}
@@ -1362,7 +1362,7 @@ body::before{background:radial-gradient(44% 42% at 20% 26%,rgba(15,118,110,.14),
         <div class="nav-item active" data-page="hub"><span class="ic">📦</span>进销存<small id="zm">13</small></div>
         <div class="nav-item" data-page="crm"><span class="ic">🏪</span>客户管理 CRM<small id="cm"></small></div>
         <div class="nav-item" data-page="promoteam"><span class="ic">📣</span>促销管理<small>台账</small></div>
-        <div class="nav-item" data-page="roundact"><span class="ic">🍽️</span>圆桌会议<small>台账</small></div>
+        <div class="nav-item" data-page="roundact"><span class="ic">🍽️</span>圆桌会议<small>看板</small></div>
         <div class="nav-item" data-page="charts"><span class="ic">📈</span>图表版<small>新</small></div>
       </nav>
     </aside>
@@ -1566,12 +1566,12 @@ body::before{background:radial-gradient(44% 42% at 20% 26%,rgba(15,118,110,.14),
         <div class="page" id="page-cur">
           <div class="mask-tip">📋 当月销售：2026年1月-12月 逐月可回看 · 含退货净量 · 环比/同比实时对比</div>
           <div class="card" id="curYearCard" style="margin-bottom:16px;border:2px solid rgba(14,116,144,.5);box-shadow:0 0 0 4px rgba(34,211,238,.10),0 10px 24px rgba(14,116,144,.10)">
-            <div class="chead"><div><div class="ch-t" style="font-size:15.5px"><span class="dot"></span>📊 2026年 1–12月 月度净进货走势</div><div class="ch-s" style="margin-top:4px">条长=当月净进货盒数 · <b style="color:#0e7490">橙色高亮=当前查看月份</b> · 点月份行切换到该月</div></div><div style="text-align:right"><div id="curYearTotal" style="font-size:12.5px;color:var(--tx2)">-</div></div></div>
-            <div class="mrow-list" id="curYearBar" style="margin-top:8px"></div>
+            <div class="chead"><div><div class="ch-t" style="font-size:15.5px"><span class="dot"></span>📊 2026年 1–12月 月度净进货走势</div><div class="ch-s" style="margin-top:4px">柱高=当月净进货盒数 · <b style="color:#0e7490">橙色高亮=当前查看月份</b> · 点月份柱切换到该月</div></div><div style="text-align:right"><div id="curYearTotal" style="font-size:12.5px;color:var(--tx2)">-</div></div></div>
+            <div class="vchart" id="curYearBar" style="margin-top:8px"></div>
           </div>
           <div class="card" id="cur2025Card" style="margin-bottom:16px;border:1px solid rgba(148,163,184,.45)">
-            <div class="chead"><div><div class="ch-t" style="font-size:15px"><span class="dot" style="background:#94a3b8"></span>📉 2025年 1–12月 净进货（历史存档）</div><div class="ch-s" style="margin-top:4px">条长=当月净进货盒数 · <b style="color:#b45309">2025 为全年口径（含九德堂8家/共902家）</b> · 不参与 2026 合计</div></div><div style="text-align:right"><div id="cur2025Total" style="font-size:12.5px;color:var(--tx2)">-</div></div></div>
-            <div class="mrow-list" id="cur2025Bar" style="margin-top:8px"></div>
+            <div class="chead"><div><div class="ch-t" style="font-size:15px"><span class="dot" style="background:#94a3b8"></span>📉 2025年 1–12月 净进货（历史存档）</div><div class="ch-s" style="margin-top:4px">柱高=当月净进货盒数 · <b style="color:#b45309">2025 为全年口径（含九德堂8家/共902家）</b> · 不参与 2026 合计</div></div><div style="text-align:right"><div id="cur2025Total" style="font-size:12.5px;color:var(--tx2)">-</div></div></div>
+            <div class="vchart" id="cur2025Bar" style="margin-top:8px"></div>
           </div>
           <div class="month-picker" id="curMonthPicker" style="margin-bottom:14px"></div>
           <div class="grid kpis" style="grid-template-columns:repeat(4,1fr);margin-bottom:16px">
@@ -1671,30 +1671,6 @@ body::before{background:radial-gradient(44% 42% at 20% 26%,rgba(15,118,110,.14),
             </div>
             <div id="rtActBoard"></div>
             <datalist id="rtVisitOpts"><option value="半天"></option><option value="1天"></option><option value="2天"></option></datalist>
-          </div>
-          <div class="card rt-card">
-            <div class="chead"><div>
-              <div class="ch-t" style="font-size:15.5px"><span class="dot"></span>🍽️ 圆桌会议 · 请客台账</div>
-              <div class="ch-s" style="margin-top:4px">从客户 CRM 选门店 → 填「请客日期 / 商务经理 / 购进（盒）/ 情况备注」；商务经理一栏由经理本人选择自己名字</div>
-            </div><div id="rtSaveTag" class="pm-tag">已保存</div></div>
-            <div class="pm-pick">
-              <input id="rtQ" class="pm-in" placeholder="搜索门店 / 区域 / 经理" oninput="rtSearch()">
-              <select id="rtZone" class="pm-in" onchange="rtSearch()"><option value="">全部区域</option></select>
-              <button class="btn pm-add" onclick="rtAddChecked()">＋ 加入选中 <span id="rtSelN">0</span></button>
-            </div>
-            <div id="rtCand" class="pm-cand"></div>
-          </div>
-          <div class="card rt-card">
-            <div class="chead"><div>
-              <div class="ch-t" style="font-size:15.5px"><span class="dot"></span>📋 圆桌记录表</div>
-              <div class="ch-s" id="rtScope" style="margin-top:4px">—</div>
-            </div><div class="pm-acts"><button class="btn" onclick="rtExport()">⬇ 导出CSV</button></div></div>
-            <div id="rtKpi" class="pm-kpi"></div>
-            <div class="pm-scroll"><div id="rtTable"></div></div>
-          </div>
-          <div class="card rt-card">
-            <div class="ch-t" style="font-size:15px"><span class="dot"></span>📆 月度汇总</div>
-            <div class="pm-scroll" style="margin-top:10px"><div id="rtMonth"></div></div>
           </div>
         </div>
 
@@ -2116,7 +2092,7 @@ function go(page){
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===NAVOF(page)));
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
   $('#page-'+page).classList.add('show');
-  const TITLES={dash:['销售总数据','2026年 1-12月'],zone:['区域作战地图','点击横条进入区域门店明细'],crm:['客户管理 CRM',''+DATA.meta.totalStores+' 家单体药店 · 搜索定位'],board:['日周看板','今日/本周 双视角 · 净进货 · 金额 · 动销 · 活跃'],product:['产品中心','10款独家/专利品种 · 覆盖率'],cur:['当月销售','2026逐月回看 + 2025全年存档'],promoteam:['促销管理','选门店 · 记驻店 · 自动抓 4 天进货'],roundact:['圆桌会议','选客户 · 请客 · 填购进']};
+  const TITLES={dash:['销售总数据','2026年 1-12月'],zone:['区域作战地图','点击横条进入区域门店明细'],crm:['客户管理 CRM',''+DATA.meta.totalStores+' 家单体药店 · 搜索定位'],board:['日周看板','今日/本周 双视角 · 净进货 · 金额 · 动销 · 活跃'],product:['产品中心','10款独家/专利品种 · 覆盖率'],cur:['当月销售','2026逐月回看 + 2025全年存档'],promoteam:['促销管理','选门店 · 记驻店 · 自动抓 4 天进货'],roundact:['圆桌会议','参会门店 · 会后进货 · 成果清单']};
   $('#ptitle').innerHTML='<span>'+TITLES[page][0]+'</span><span class="sub" id="psub">'+TITLES[page][1]+'</span>';
   if(page==='dash') renderDash();
   if(page==='zone') renderZone();
@@ -2927,7 +2903,7 @@ function renderCur2025(){
   const ms=D2025.months;
   const mx=Math.max(1,...ms.map(v=>v.q));
   el.innerHTML=ms.map(v=>{const mm=(+v.m.slice(5))+'月';
-    return `<div class="mrow gray" title="${mm} ${fmtN(v.q)}盒 / ${fmtM(v.a)}"><span class="mname">${mm}</span><span class="mtrack"><span class="mfill" style="width:${Math.max(2,v.q/mx*100)}%"></span></span><span class="mval">${fmtN(v.q)}</span></div>`;}).join('');
+    return `<div class="vcol gray" title="${mm} ${fmtN(v.q)}盒 / ${fmtM(v.a)}"><div class="vval">${fmtN(v.q)}</div><div class="vbar-wrap"><div class="vbar" style="height:${Math.max(3,v.q/mx*100)}%"></div></div><div class="vname">${mm}</div></div>`;}).join('');
   const te=document.getElementById('cur2025Total');
   const tq=ms.reduce((a,v)=>a+v.q,0), ta=ms.reduce((a,v)=>a+v.a,0);
   if(te) te.innerHTML='全年 <b style="color:#475569">'+fmtN(tq)+'盒</b> · '+fmtM(ta)+' · 进货门店 '+((D2025.total&&D2025.total.stores)||'-')+'家';
@@ -2947,7 +2923,7 @@ function renderCurYearBar(){
   const te=$('#curYearTotal'); if(te) te.innerHTML='1–'+ms.length+'月累计 <b style="color:#0e7490">'+fmtN(tot)+'盒</b> · '+fmtM(tamt);
   el.innerHTML=vals.map(v=>{
     const on=(v.m===CUR_M), mm=(+v.m.slice(5))+'月';
-    return `<div class="mrow${on?' on':''}" title="${mm} ${fmtN(v.q)}盒 / ${fmtM(v.a)}" onclick="setCurMonth('${v.m}')"><span class="mname">${mm}</span><span class="mtrack"><span class="mfill" style="width:${Math.max(2,v.q/mx*100)}%"></span></span><span class="mval">${fmtN(v.q)}</span></div>`;
+    return `<div class="vcol${on?' on':''}" title="${mm} ${fmtN(v.q)}盒 / ${fmtM(v.a)}" onclick="setCurMonth('${v.m}')"><div class="vval">${fmtN(v.q)}</div><div class="vbar-wrap"><div class="vbar" style="height:${Math.max(3,v.q/mx*100)}%"></div></div><div class="vname">${mm}</div></div>`;
   }).join('');
 }
 function renderCurMonth(mk){
@@ -3399,7 +3375,7 @@ function rtActRender(){
             '<div class="act-vi-add" onclick="document.getElementById(\'afVideo_'+esc(a.id)+'\').click()">🎬 上传视频<input type="file" id="afVideo_'+esc(a.id)+'" accept="video/*" style="display:none" onchange="rtActAddVideos(\''+a.id+'\',this)"></div>'+
           '</div>'+
         '</div>'+
-        '<div class="act-sec"><div class="act-sec-t">📋 门店排名进货清单</div>'+
+        '<div class="act-sec"><div class="act-sec-t">📋 会议成果 · 圆桌会议成果清单</div>'+
           '<div class="act-kpi">'+
             '<div class="pm-k"><span>参与门店</span><b>'+enriched.length+'</b><i>家</i></div>'+
             '<div class="pm-k hl"><span>会后进货('+start.slice(5)+'起)</span><b>'+_N(Math.round(pq))+'</b><i>盒</i></div>'+
