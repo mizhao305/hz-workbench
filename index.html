@@ -1017,6 +1017,7 @@
 .pm-k.hl{background:linear-gradient(135deg,rgba(224,247,235,.95),rgba(255,255,255,.95));border-color:rgba(22,163,74,.3)}
 /* ===== 促销员月度达成看板 ===== */
 .pa-miss{color:#94a3b8;font-style:normal}
+.pa-gapnote{margin-top:10px;font-size:11.5px;color:#94a3b8;line-height:1.6;padding:8px 10px;background:rgba(148,163,184,.08);border-radius:10px}
 .pa-goal-in{width:70px;height:28px;border:1px solid rgba(22,163,74,.3);border-radius:8px;padding:0 7px;font-size:12.5px;color:#0f2d3a;background:#fff;outline:none;text-align:right;font-variant-numeric:tabular-nums}
 .pa-goal-in:focus{border-color:#22c55e;box-shadow:0 0 0 2px rgba(34,197,94,.14)}
 .pa-tbl{min-width:560px;font-size:12.5px}
@@ -3072,12 +3073,15 @@ function renderPromoAch(){
   if(!d){ _mk('paKpi',''); _mk('paMonth','<div class="pm-empty-lg">暂无促销达成数据</div>'); _mk('paChart',''); _mk('paTable',''); return; }
   var rows=d.rows||[];
   var total=+(d.total_box||0), days=+(d.days||rows.length), avg=days?+(total/days).toFixed(1):0;
+  var mmdd=function(s){ return s? s.slice(5).replace('-','/'):''; };
+  var firstD=rows.length?rows[0].date:'', lastD=rows.length?rows[rows.length-1].date:'';
+  var rangeTxt=(firstD&&lastD)?(mmdd(firstD)+'–'+mmdd(lastD)):'';
   var goal=PA_GOAL[d.month]||'';
   var rate=(goal>0&&total)?Math.round(total/goal*100):null;
   var nm=document.getElementById('paName'); if(nm) nm.textContent=(d.person||'促销员')+(d.nickname?('（'+d.nickname+'）'):'');
   _mk('paKpi',
-    '<div class="pm-k"><span>当月出单</span><b>'+_N(total)+'</b><i>盒 · '+d.month+'</i></div>'+
-    '<div class="pm-k"><span>出勤天数</span><b>'+days+'</b><i>天</i></div>'+
+    '<div class="pm-k"><span>当月出单</span><b>'+_N(total)+'</b><i>盒 · '+d.month+(rangeTxt?' · '+rangeTxt:'')+'</i></div>'+
+    '<div class="pm-k"><span>出勤天数</span><b>'+days+'</b><i>天'+(rangeTxt?'（'+rangeTxt+'）':'')+'</i></div>'+
     '<div class="pm-k"><span>日均出单</span><b class="pa-avg">'+avg+'</b><i>盒/天</i></div>'+
     '<div class="pm-k hl"><span>月任务 / 达成率</span><b>'+(goal>0?_N(goal)+' 盒':'<input class="pa-goal-in" id="paGoalIn" type="number" min="0" placeholder="填任务">')+'</b><i id="paRate">'+(rate!=null?rate+'%':'待填任务')+'</i></div>');
   var gin=document.getElementById('paGoalIn');
@@ -3087,12 +3091,13 @@ function renderPromoAch(){
   months.forEach(function(m){
     var o=by[m];
     if(o&&o.live){
-      mh+='<tr><td><b>'+m+'</b></td><td class="num">'+_N(o.total)+'</td><td class="num">'+o.days+'</td><td class="num pa-avg">'+o.avg+'</td><td class="num">'+(o.goal>0?_N(o.goal):'—')+'</td><td class="num" id="paMonthRate">'+(o.rate!=null?o.rate+'%':'—')+'</td><td><span class="pa-tag0">已归集</span></td></tr>';
+      mh+='<tr><td><b>'+m+'</b></td><td class="num">'+_N(o.total)+'</td><td class="num">'+o.days+'</td><td class="num pa-avg">'+o.avg+'</td><td class="num">'+(o.goal>0?_N(o.goal):'—')+'</td><td class="num" id="paMonthRate">'+(o.rate!=null?o.rate+'%':'—')+'</td><td><span class="pa-tag0">'+(rangeTxt||'')+' 已归集</span></td></tr>';
     } else {
       mh+='<tr><td>'+m+'</td><td class="num pa-miss">—</td><td class="num pa-miss">—</td><td class="num pa-miss">—</td><td class="num pa-miss">—</td><td class="num pa-miss">—</td><td class="pa-miss">历史记录待归集</td></tr>';
     }
   });
   mh+='</tbody></table>';
+  mh+='<div class="pa-gapnote">归集区间：'+(rangeTxt||'—')+'；该月 1 号至 '+mmdd(firstD||'12-01')+' 前的记录在微信加密历史库，本地暂不可读，待人工导出后补入；9–11 月同待归集。</div>';
   _mk('paMonth',mh);
   renderPaChart(rows);
   var th='<table class="tbl pa-tbl"><thead><tr><th>日期</th><th>门店</th><th class="num">盒数</th><th>备注</th><th>次日计划</th></tr></thead><tbody>';
